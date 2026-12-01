@@ -50,5 +50,7 @@ test
 prompt
 
 server.log
+# داده‌های واقعی کاربر ذخیره‌شده در سامانه (باید محلی بماند)
+data/state.json
 # Skills directory
 /skills/

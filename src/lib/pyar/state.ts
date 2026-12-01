@@ -3,7 +3,22 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { PyarState } from "./aggregate";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+// در حالت standalone (اجرای .next/standalone/server.js) مسیر جاری به پوشه
+// .next/standalone تغییر می‌کند. برای اینکه داده‌های واقعی بین اجراها و
+// بین buildهای بعدی از بین نروند، پوشه داده به ریشه پروژه اشاره می‌کند.
+// در صورت نیاز می‌توان مسیر دلخواه با متغیر محیطی PYAR_DATA_DIR تعیین کرد.
+function resolveDataDir(): string {
+  if (process.env.PYAR_DATA_DIR && process.env.PYAR_DATA_DIR.trim()) {
+    return process.env.PYAR_DATA_DIR.trim();
+  }
+  const cwd = process.cwd();
+  if (path.basename(cwd) === "standalone" && path.basename(path.dirname(cwd)) === ".next") {
+    return path.join(cwd, "..", "..", "data");
+  }
+  return path.join(cwd, "data");
+}
+
+const DATA_DIR = resolveDataDir();
 const STATE_FILE = path.join(DATA_DIR, "state.json");
 const DEMO_FILE = path.join(DATA_DIR, "demo-state.json");
 
