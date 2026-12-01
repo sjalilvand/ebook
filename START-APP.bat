@@ -3,7 +3,8 @@ setlocal EnableExtensions
 title MosharekatYar - Gozaresh Amalkard Fasl-e Dovvom
 cd /d "%~dp0"
 
-if "%PORT%"=="" set PORT=3000
+rem ==== Default port: to use another port, change only this number ====
+if "%PORT%"=="" set PORT=3011
 
 echo ==================================================
 echo   MosharekatYar  -  Edareh Koll-e Hamahangi-ye
