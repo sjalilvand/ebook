@@ -7,16 +7,27 @@ if "%PORT%"=="" set PORT=3000
 
 echo ==================================================
 echo   MosharekatYar  -  Edareh Koll-e Hamahangi-ye
-echo   Shabake-haye Mardomi   |   http://localhost:%PORT%
+echo   Gozaresh-e Amalkard-e Fasl-e Dovvom - Sal 1405
+echo   Address: http://localhost:%PORT%
 echo ==================================================
 echo.
 
 where node >nul 2>nul
 if errorlevel 1 (
   echo [ERROR] Node.js is not installed on this computer.
-  echo         1) Go to: https://nodejs.org
-  echo         2) Download and install the LTS version.
-  echo         3) Run this file again.
+  echo   Step 1 - Go to: https://nodejs.org
+  echo   Step 2 - Download and install the LTS version.
+  echo   Step 3 - Run this file again.
+  echo.
+  pause
+  exit /b 1
+)
+
+node -e "process.exit(parseInt(process.versions.node,10) >= 20 ? 0 : 1)" >nul 2>nul
+if errorlevel 1 (
+  echo [ERROR] Node.js version 20 or newer is required.
+  for /f "delims=" %%v in ('node -v') do echo   Your version: %%v
+  echo   Please install the LTS version from https://nodejs.org
   echo.
   pause
   exit /b 1
@@ -54,12 +65,15 @@ if not exist ".next\standalone\server.js" (
 
 echo.
 echo [3/3] Starting the server...
-echo       Browser will open automatically at http://localhost:%PORT%
+echo       Browser opens automatically in a few seconds at http://localhost:%PORT%
 echo       To stop the app: press Ctrl+C here or just close this window.
 echo       Your uploaded data is saved in the "data" folder and survives restarts.
+echo       If Windows Firewall asks for permission, click Allow - it is only
+echo       needed for opening the report from other computers on your network.
 echo.
 
-start "" cmd /c "timeout /t 8 /nobreak >nul & start "" http://localhost:%PORT%"
+rem browser opens ~8 seconds later from a minimized helper window
+start "pyar-browser" /min cmd /c "ping -n 9 127.0.0.1 >nul & start http://localhost:%PORT%"
 call npm run start
 
 echo.

@@ -22,6 +22,10 @@ cp "$ROOT/package.json" "$ROOT/bun.lock" "$ROOT/next.config.ts" "$ROOT/tsconfig.
    "$ROOT/eslint.config.mjs" "$ROOT/START-APP.bat" "$ROOT/REBUILD-APP.bat" \
    "$ROOT/README-FA.md" "$ROOT/.gitignore" "$STAGE/"
 
+# اطمینان از CRLF بودن فایل‌های bat (الزامی برای cmd ویندوز)
+sed -i 's/\r*$/\r/' "$STAGE/START-APP.bat" "$STAGE/REBUILD-APP.bat"
+python3 "$ROOT/scripts/lint-bat.py" "$STAGE/START-APP.bat" "$STAGE/REBUILD-APP.bat"
+
 # بهداشت بسته: بدون داده واقعی و لاگ‌ها
 rm -f "$STAGE/data/state.json"
 find "$STAGE" -name "*.log" -delete

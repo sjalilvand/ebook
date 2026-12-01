@@ -68,7 +68,8 @@
 
 | مشکل | راه‌حل |
 |---|---|
-| پیام «Node.js is not installed» | Node.js LTS را از nodejs.org نصب و رایانه را یک‌بار ری‌استارت کنید |
+| اجرای START-APP.bat از داخل PowerShell خطای «not recognized» می‌دهد | در PowerShell باید با نقطه و اسلش اجرا کنید: `.\START-APP.bat` — یا ساده‌تر: در File Explorer روی فایل دوبار کلیک کنید |
+| پیام «Node.js is not installed» یا «version 20 or newer is required» | Node.js LTS را از nodejs.org نصب و رایانه را یک‌بار ری‌استارت کنید |
 | ویندوز هشدار قرمز SmartScreen می‌دهد | روی «More info» و سپس «Run anyway» کلیک کنید |
 | پورت ۳۰۰۰ اشغال است (خطای EADDRINUSE) | در پنجره CMD بنویسید: `set PORT=3001` و سپس `npm run start` — یا برنامه‌ای که پورت را گرفته را ببندید |
 | صفحه باز نمی‌شود | چند ثانیه صبر کنید و صفحه را Refresh کنید؛ بار اول ساخت پروژه طول می‌کشد |
